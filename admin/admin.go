@@ -260,7 +260,7 @@ func (a *MqAdmin) ExamineTopicStats(topic string) (*TopicStatsTable, error) {
 
 func (a *MqAdmin) FetchAllTopicList(ctx context.Context) (*TopicList, error) {
 	cmd := remote.NewRemotingCommand(internal.ReqGetAllTopicListFromNameServer, nil, nil)
-	response, err := a.Cli.InvokeSync(ctx, a.Cli.GetNameSrv().AddrList()[0], cmd, 3*time.Second)
+	response, err := a.Cli.InvokeSync(ctx, a.Cli.GetNameSrv().AddrList()[0], cmd, 10*time.Second)
 	if err != nil {
 		rlog.Error("Fetch all topic list error", map[string]interface{}{
 			rlog.LogKeyUnderlayError: err,
